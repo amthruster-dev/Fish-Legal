@@ -36,6 +36,10 @@ class CameraActivity : AppCompatActivity() {
     private var camera: Camera? = null
     private var torchOn = false
 
+    companion object {
+        private const val MIN_CONFIDENCE = 0.4f
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_camera)
@@ -154,7 +158,14 @@ class CameraActivity : AppCompatActivity() {
             } else {
                 FishClassifier.Prediction(-1, 0f)
             }
-            val speciesId = if (prediction.labelIndex >= 0) LabelMap.speciesIdForIndex(prediction.labelIndex) else null
+            // Below this confidence, treat it as "not confidently identified" rather
+            // than asserting a species — a wrong guess here is worse than no guess
+            // when someone's deciding whether a catch is legal to keep.
+            val speciesId = if (prediction.labelIndex >= 0 && prediction.confidence >= MIN_CONFIDENCE) {
+                LabelMap.speciesIdForIndex(prediction.labelIndex)
+            } else {
+                null
+            }
 
             val db = AppDatabase.get(applicationContext)
             val lat = location?.latitude ?: 0.0

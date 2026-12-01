@@ -19,7 +19,7 @@ object SeedLoader {
 
     private const val PREFS = "seed"
     private const val KEY_SEEDED_VERSION = "seeded_version"
-    private const val CURRENT_SEED_VERSION = 1 // bump when seed/*.json changes meaningfully
+    private const val CURRENT_SEED_VERSION = 2 // bump when seed/*.json changes meaningfully
 
     suspend fun seedIfNeeded(context: Context, db: AppDatabase) {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -51,7 +51,7 @@ object SeedLoader {
                 family = o.optString("family", ""),
                 imageAssetPath = o.optString("imageAssetPath", null.toString()).takeIf { o.has("imageAssetPath") },
                 description = o.optString("description", null.toString()).takeIf { o.has("description") },
-                modelLabelIndex = o.getInt("modelLabelIndex")
+                modelLabelIndex = if (o.has("modelLabelIndex") && !o.isNull("modelLabelIndex")) o.getInt("modelLabelIndex") else null
             )
         }
     }

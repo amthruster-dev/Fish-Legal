@@ -162,6 +162,20 @@
     "sourceUrl": "https://www.law.cornell.edu/regulations/california/14-CCR-5.85"
   },
   {
+    "zoneId": "ca_inland", "speciesId": "crappie_general",
+    "minSizeInches": null, "maxSizeInches": null, "dailyBagLimit": 25,
+    "openSeasonStart": null, "openSeasonEnd": null, "isClosed": false,
+    "notes": "Combined sunfish & crappie limit of 25/day for general district waters. Some specific lakes set a 10in minimum or a zero limit — check locally.",
+    "sourceUrl": "https://www.law.cornell.edu/regulations/california/14-CCR-5.85"
+  },
+  {
+    "zoneId": "ca_inland", "speciesId": "sunfish_general",
+    "minSizeInches": null, "maxSizeInches": null, "dailyBagLimit": 25,
+    "openSeasonStart": null, "openSeasonEnd": null, "isClosed": false,
+    "notes": "Combined sunfish & crappie limit of 25/day, no size limit, open all year, for general district waters. Some specific lakes have a zero limit — check locally.",
+    "sourceUrl": "https://www.law.cornell.edu/regulations/california/14-CCR-5.85"
+  },
+  {
     "zoneId": "ca_inland", "speciesId": "black_crappie",
     "minSizeInches": null, "maxSizeInches": null, "dailyBagLimit": 25,
     "openSeasonStart": null, "openSeasonEnd": null, "isClosed": false,

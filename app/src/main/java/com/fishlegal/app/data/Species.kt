@@ -15,5 +15,8 @@ data class Species(
     val family: String,
     val imageAssetPath: String?,
     val description: String?,
-    val modelLabelIndex: Int
+    /** Index into the camera ML model's label list, or null if this species is in
+     * the regulations library but the current on-device model can't recognize it
+     * yet (e.g. it's only identifiable by manual lookup for now). */
+    val modelLabelIndex: Int?
 )

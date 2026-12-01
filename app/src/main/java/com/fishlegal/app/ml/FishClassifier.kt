@@ -2,6 +2,7 @@ package com.fishlegal.app.ml
 
 import android.content.Context
 import android.graphics.Bitmap
+import org.tensorflow.lite.DataType
 import org.tensorflow.lite.Interpreter
 import org.tensorflow.lite.support.common.FileUtil
 import org.tensorflow.lite.support.image.ImageProcessor
@@ -14,12 +15,17 @@ import java.nio.MappedByteBuffer
  * Wraps a bundled TFLite model for on-device fish species classification.
  * Model file lives in app's files dir so it can be replaced by sync updates
  * without needing an app update (assets/ is read-only at runtime).
+ *
+ * Model: EfficientNetV2B0 backbone fine-tuned on 20 North American freshwater
+ * species (source: github.com/1liale/NameThatFish, MIT license), converted to
+ * TFLite. Expects raw 256x256 RGB pixels as float32 in [0, 255] — no mean/std
+ * normalization, since the original training graph had none.
  */
 class FishClassifier(private val context: Context) {
 
     companion object {
         private const val MODEL_FILENAME = "fish_classifier.tflite"
-        private const val INPUT_SIZE = 224
+        private const val INPUT_SIZE = 256
     }
 
     private var interpreter: Interpreter? = null
@@ -50,7 +56,12 @@ class FishClassifier(private val context: Context) {
         val imageProcessor = ImageProcessor.Builder()
             .add(ResizeOp(INPUT_SIZE, INPUT_SIZE, ResizeOp.ResizeMethod.BILINEAR))
             .build()
-        val tensorImage = imageProcessor.process(TensorImage.fromBitmap(bitmap))
+
+        // Must be FLOAT32 (not the default UINT8) so pixel values pass through as
+        // raw 0-255 floats, matching how the model was trained — no normalization.
+        var tensorImage = TensorImage(DataType.FLOAT32)
+        tensorImage.load(bitmap)
+        tensorImage = imageProcessor.process(tensorImage)
 
         // Output buffer sized to species count; replaced when model/labels update.
         val outputBuffer = Array(1) { FloatArray(LabelMap.size()) }
